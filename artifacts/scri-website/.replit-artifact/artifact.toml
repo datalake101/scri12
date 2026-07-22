@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SCRI Website"
+version = "1.0.0"
+id = "artifacts/scri-website"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24338
+
+[services.development]
+run = "pnpm --filter @workspace/scri-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/scri-website", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/scri-website/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24338"
+BASE_PATH = "/"

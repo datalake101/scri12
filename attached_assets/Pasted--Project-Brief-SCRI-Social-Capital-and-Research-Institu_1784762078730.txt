@@ -1,0 +1,175 @@
+# Project Brief: SCRI — Social Capital and Research Institute of Canada
+
+## 1. High-Level Vision
+
+Build a highly aesthetic, quantitatively-credible, and genuinely creative website for **SCRI (Social Capital and Research Institute of Canada)**, a research NGO whose work spans health, environment, agriculture, and society through a rigorous quantitative research lens. The site must feel like the digital home of a serious, data-driven institute — think a hybrid of a Statistics-Canada-grade data authority, a modern think tank (e.g. the visual confidence of Pew Research or the Bill & Melinda Gates Foundation's site), and a design studio's portfolio. It should not look like a template NGO site with stock photos of handshakes — it should look like an institute that *builds knowledge from data*, and should visually communicate that through generative, data-native design elements.
+
+**Core design mandate:** every card, box, panel, and container across the entire site uses **fully rounded corners** and has **absolutely no border outlines** — separation and hierarchy must be communicated through elevation (shadow), spacing, and subtle background-color shifts, never a stroked border. This rule is non-negotiable and applies globally.
+
+---
+
+## 2. Tech Stack
+
+- **Framework:** Astro (content collections for research publications, insights/blog, and per-domain content), with React or Svelte islands for interactive/data-driven components
+- **Styling:** Tailwind CSS with an extended design-token config (radius scale, elevation/shadow scale, domain-based color tokens)
+- **Data visualization:** Observable Plot or D3 for bespoke/creative charts; Recharts acceptable for simpler in-page stat charts. All charts must be restyled to match SCRI's visual system — no default chart-library look-and-feel (no default legends, default gridlines, or default color palettes)
+- **Content:** Markdown/MDX via Astro Content Collections for the "Insights" blog and for research publication metadata/abstracts
+- **Maps (for regional Canadian data):** Lightweight interactive SVG map (e.g. a custom Canada provinces/territories SVG) or MapLibre GL for anything requiring real geographic tiles
+- **Deployment:** Static-first (`output: 'static'` where possible; hybrid/SSR only if a component truly requires live data fetching, e.g. an embedded live dashboard)
+
+---
+
+## 3. Design Concept: "The Social Fabric"
+
+### 3.1 Core Creative Idea
+SCRI's subject matter — social capital — is fundamentally about **networks, connections, and the weave between individuals, communities, and systems.** The entire visual identity should be built around this idea of *fabric and networks*:
+
+- A recurring **generative node-and-thread motif** (dots connected by fine curved lines) used as a living background texture on the homepage hero and section dividers — subtly animated (slow drift, gentle connection redraws), never distracting, always secondary to content
+- This "network" visual language doubles as an implicit metaphor for data itself (nodes as data points, threads as correlations/relationships) — tying the "social capital" concept directly to the "quantitative research" identity, so the decoration is never arbitrary
+- Section transitions use a "weave" motif: a thin, multi-color interlacing line (referencing textile weaving, but abstracted and modern, not literally Bengali/ethnic-textile styled) as a divider between major homepage sections, echoing the idea of social fabric literally
+
+### 3.2 Color System — Domain-Coded, Nationally Grounded
+Rather than one generic brand color, give each research domain its own confident, distinct accent — used consistently as a "domain key" across nav, cards, charts, and tags, so a user always knows what pillar they're in at a glance:
+
+- **Health:** Teal — `#0F7A6E`
+- **Environment:** Forest/Moss Green — `#3C7A3E`
+- **Agriculture:** Warm Amber/Wheat — `#C68A2E`
+- **Society:** Deep Violet — `#5B3B8C`
+- **Institutional / neutral brand color (nav, footer, primary CTAs):** A confident Canadian-rooted deep red — `#B0242F` — used sparingly as the institute's signature color, distinct from any single domain color
+- **Base canvas:** Soft, warm off-white — `#FAF8F4` (light mode) — avoiding sterile pure white, giving warmth to a data-heavy site
+- **Dark mode base:** Deep slate-charcoal — `#14171C` — with domain colors slightly desaturated/brightened for contrast, and the node-network motif rendered as glowing points against the dark canvas (evoking a literal "network at night" feeling)
+- **Data visualization palette:** Each domain's accent color anchors a full sequential/diverging scale for its own charts (e.g. Health charts use a teal sequential scale; Society charts use a violet diverging scale for above/below-average comparisons), so charts are immediately identifiable by section even out of context
+
+### 3.3 Typography
+- **Display/Headlines:** A confident, modern grotesk-serif hybrid or a geometric sans with strong presence — e.g. *Söhne*, *General Sans*, or *Fraunces* for a slightly editorial feel on feature headlines, paired with a crisp geometric sans (*Inter*, *Space Grotesk*, or *IBM Plex Sans*) for everything data/UI-related. IBM Plex's family is a strong candidate throughout, since Plex Mono can also be used for statistics/figures (see 3.5).
+- **Body copy:** Highly legible humanist sans (*Inter* or *Public Sans*), optimized for long-form research summaries and methodology notes
+- **Numerals/statistics:** Use a **monospaced or tabular-figure font** (e.g. *IBM Plex Mono* or tabular-nums variant of the body font) for all standalone statistics, big numbers, and data callouts — this creates an instantly recognizable "this is a hard number" visual signal throughout the site, reinforcing the quantitative-research identity
+
+### 3.4 The Rounded, Borderless Card System (Global Rule)
+This is a strict, site-wide system — every box/card/panel on every page must comply:
+
+- **Radius scale:** Define a token scale, e.g. `--radius-sm: 12px`, `--radius-md: 20px`, `--radius-lg: 32px`, `--radius-full` for pills/tags. Small UI chips use `sm`, standard content cards use `md`, large feature/hero panels use `lg`. No sharp-corner rectangles anywhere in the UI (this is the opposite design language from a "brutalist" site — here the mandate is soft, generous, confidence through curvature, not through hard edges).
+- **No borders, ever.** Hierarchy and separation are created exclusively through:
+  - **Elevation/shadow system:** a layered shadow scale (e.g. `shadow-sm` for resting cards, `shadow-md` on hover, `shadow-lg` for modal/featured panels) using soft, diffuse, low-opacity shadows (never harsh drop shadows) — tinted very slightly with the domain color rather than pure black, for warmth
+  - **Background color shifts:** cards sit on a subtly different (usually slightly lighter or slightly tinted) background than the page canvas, so the eye reads separation from tonal contrast, not from an outline
+  - **Spacing:** generous internal padding and consistent gutter spacing between cards
+- Cards should feel tactile and liftable — a gentle `translateY(-2px)` + shadow deepening on hover for any interactive/clickable card, using an eased, physical-feeling transition (not linear, not bouncy — a confident `cubic-bezier` ease-out)
+
+### 3.5 Creative Signature Elements (to make this "as creative as possible")
+- **Homepage hero:** A full-viewport, slowly animated node-network canvas/SVG background (see 3.1) with the SCRI name and mission statement overlaid; as the user scrolls, nodes subtly reorganize/cluster into the four domain icons (health/environment/agriculture/society), visually demonstrating "social capital connecting these fields" as a scroll-triggered animation
+- **Live "Institute at a Glance" stat strip:** A horizontal row of large tabular-mono statistics (e.g. "128 published studies," "42 communities surveyed," "4 research domains") that count up/animate into view on scroll — rendered in large borderless rounded stat-cards, color-coded faintly by association
+- **Interactive Canada map module:** An SVG map of Canadian provinces/territories, borderless and rounded at the province-shape level where feasible (soft-cornered geographic regions, an intentionally stylized/non-literal cartographic style rather than a sharp GIS map), where hovering/tapping a province surfaces a small rounded popover card with region-specific research stats — usable across Health, Environment, Agriculture, and Society pages via a shared, filterable component
+- **"Research Constellation" cross-linking:** On any publication or insight page, a small node-diagram widget shows how that piece of research connects to other domains/publications (e.g. an agriculture water-usage study links to an environment climate study and a society food-security study) — reinforcing the interdisciplinary, network-based identity of the institute
+- **Domain icon system:** Custom, simple geometric line icons (not stock icon packs) for each domain and sub-topic, rendered inside soft rounded "icon badges" (a filled rounded-square or circle in the domain's tint color) — consistent badge treatment used in nav, cards, and publication tags throughout
+
+---
+
+## 4. Site Architecture / Pages
+
+```
+/                          → Homepage (hero network animation, stat strip, domain overview, featured insights)
+/health                    → Health research domain landing (methodology approach, key findings, sub-topics)
+/health/[topic]            → Individual health research topic/study page
+/environment               → Environment research domain landing
+/environment/[topic]       → Individual environment research topic/study page
+/agriculture               → Agriculture research domain landing
+/agriculture/[topic]       → Individual agriculture research topic/study page
+/society                   → Society research domain landing
+/society/[topic]           → Individual society research topic/study page
+/research                  → Full publications library (filterable by domain, year, methodology type, region)
+/research/[publication]    → Individual publication page (abstract, methodology, key stats, downloadable PDF, citation)
+/insights                  → Insights/commentary blog (auto-ingested from Markdown, see Section 6)
+/insights/[slug]           → Individual insight/blog post
+/data                      → Interactive data explorer / dashboards hub (map module, cross-domain comparisons)
+/about                     → Mission, methodology philosophy, funding transparency, governance
+/team                      → Researchers and staff, each with a rounded borderless profile card
+/partners                  → Funders, academic partners, community partners
+/contact                   → Contact + media inquiries
+```
+
+Each domain (`/health`, `/environment`, `/agriculture`, `/society`) should be its own **Astro Content Collection** for its topics/studies, so new research topics can be added the same way new publications or insights are added — by dropping a structured Markdown file into the right folder, keeping the whole site content-driven rather than hardcoded.
+
+---
+
+## 5. Navigation Pattern
+
+Since SCRI's four domains are the organizing spine of the whole site, the primary nav should give each domain its own **borderless rounded dropdown panel** (a softer, less maximalist cousin of a mega menu — rounded, shadow-elevated, no dividing border lines inside it):
+
+- Each dropdown panel lists that domain's current key topics/studies as compact rounded tiles (icon badge + title + one-line stat teaser, e.g. "Access to Care →  1 in 4 rural households..."), linking to their individual topic pages
+- A "View all [Domain] research →" link at the bottom of each panel routes to the domain landing page
+- Panels should visually inherit that domain's accent color as a soft background tint, reinforcing the color-coding system from Section 3.2
+- Mobile: domains collapse into an accordion within the mobile drawer, each domain's accordion header tinted with its accent color
+
+---
+
+## 6. Insights Blog — Auto-Ingestion from Markdown
+
+Mirror a "drop a file, get a post" workflow for the Insights section, so researchers/comms staff can publish commentary without touching code:
+
+1. Define an `insights` content collection with schema:
+   ```ts
+   const insights = defineCollection({
+     loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
+     schema: z.object({
+       title: z.string(),
+       domain: z.enum(['health', 'environment', 'agriculture', 'society', 'cross-cutting']),
+       description: z.string().optional(),
+       pubDate: z.coerce.date(),
+       author: z.string().default('SCRI Research Team'),
+       heroImage: z.string().optional(),
+       relatedPublications: z.array(z.string()).default([]),
+       draft: z.boolean().default(false),
+     }),
+   });
+   ```
+2. `/insights/index.astro` pulls the collection, sorts by date, and renders each post as a rounded, borderless card tinted faintly by its `domain` field's accent color — so the color-coding system extends naturally into the blog index.
+3. `/insights/[slug].astro` auto-generates a page per file via `getStaticPaths()`; no manual routing.
+4. Individual insight pages include a small "Research Constellation" widget (Section 3.5) pulling in `relatedPublications` to connect commentary back to primary research.
+5. Document the publishing workflow in a short internal `CONTRIBUTING.md`.
+
+---
+
+## 7. Data Visualization Guidelines
+
+- All charts restyled from library defaults: no default gridlines (use very faint, thin, low-opacity gridlines only where necessary for readability), no default legends (build custom rounded-pill legends matching the card system), and tabular-mono numerals for all axis labels and data callouts
+- Chart color scales always derived from the relevant domain accent color (Section 3.2), ensuring visual consistency between a page's cards, icons, and its charts
+- Every chart/data visualization must include a plain-language one-sentence takeaway directly above or below it — the institute's quantitative work should always be legible to a non-specialist reader, not just to other researchers
+- Favor small multiples and clean bar/line/dot-plot visualizations over unnecessarily complex chart types; creativity should live in the surrounding UI/motion system (Section 3.5), not in over-engineering the charts themselves
+
+---
+
+## 8. Component List to Build
+
+- `Header.astro` — nav with per-domain rounded dropdown panels (Section 5), mobile accordion drawer
+- `Footer.astro` — sitemap, partner logos, newsletter signup (rounded borderless input/button)
+- `HeroNetwork` (island) — animated node-network canvas/SVG hero (Section 3.5)
+- `StatStrip.astro` / `StatCounter` (island) — animated count-up statistic cards
+- `DomainCard.astro` — reusable rounded borderless card for topics, tinted by domain
+- `PublicationCard.astro` — rounded card for research library entries (title, domain tag, year, methodology badge)
+- `InsightCard.astro` — blog index card, domain-tinted
+- `CanadaMap` (island) — interactive stylized province/territory map with rounded popovers
+- `ResearchConstellation` (island) — small node-diagram of related research
+- `DomainIconBadge.astro` — rounded icon badge system used across nav/cards/tags
+- `ChartWrapper` (island) — restyled chart component wrapping Observable Plot/D3/Recharts output with SCRI's visual system applied
+- `TeamProfileCard.astro` — rounded borderless staff/researcher card
+
+---
+
+## 9. Non-Negotiable Quality Bars
+
+- **Global rule enforcement:** a linting/design-review pass should confirm zero `border` usage for separation anywhere in the card/box system — shadows and background tone only
+- Lighthouse performance ≥ 90 even with animated hero/network visuals (use canvas/SVG efficiently, respect `prefers-reduced-motion` by disabling ambient animation for users who request it)
+- Fully responsive, with the node-network hero and Canada map gracefully simplifying (not just shrinking) on mobile — e.g. the map may become a simplified region-selector list on very small screens
+- Accessible: proper heading hierarchy, all charts paired with a text-equivalent summary or accessible data table, sufficient contrast for text over the domain-tinted card backgrounds
+- SEO: meta tags, OpenGraph images per publication/insight, sitemap.xml, and structured data (schema.org `ResearchProject`/`Article` types) for publications, given the institute's credibility mandate
+
+---
+
+## 10. Deliverable Expectations
+
+Provide:
+1. Full Astro project scaffold matching the architecture in Section 4
+2. Working content collections for `health`, `environment`, `agriculture`, `society`, `research` (publications), and `insights`, each with 2–3 sample entries
+3. Fully styled homepage (with the hero network animation and stat strip), one domain landing page, one publication detail page, and the insights blog index + post template as reference implementations
+4. Tailwind config with the radius scale, elevation/shadow scale, and domain color tokens from Section 3 fully defined
+5. At least one fully restyled, borderless-rounded-card data visualization component demonstrating the chart guidelines in Section 7
